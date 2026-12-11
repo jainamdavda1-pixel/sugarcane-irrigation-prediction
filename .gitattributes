@@ -1,2 +1,0 @@
-*.joblib filter=lfs diff=lfs merge=lfs -text
-Models/random_forest.joblib filter=lfs diff=lfs merge=lfs -text
