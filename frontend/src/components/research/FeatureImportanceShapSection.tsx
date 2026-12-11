@@ -8,7 +8,7 @@ import {
   ResponsiveContainer,
   CartesianGrid,
 } from 'recharts';
-import { Sparkles, AlertTriangle, Cpu, ImageIcon } from 'lucide-react';
+import { Sparkles, Cpu, ImageIcon } from 'lucide-react';
 import { FEATURE_IMPORTANCE_DATA, SHAP_IMPORTANCE_DATA } from '../../data/experimentsData';
 
 export const FeatureImportanceShapSection: React.FC = () => {
@@ -209,16 +209,6 @@ export const FeatureImportanceShapSection: React.FC = () => {
               <p>Acts as an immediate negative sink: daily rainfall &gt; 5 mm offsets evapotranspiration and drives required irrigation directly toward 0 mm/day.</p>
             </div>
           </div>
-        </div>
-
-        {/* Crucial Scientific Limitation Box */}
-        <div className="p-4 rounded-2xl bg-[#FDF2F0] border border-[#F5C7C3] space-y-1 text-[#C64F45]">
-          <div className="flex items-center gap-2 font-bold text-sm">
-            <AlertTriangle className="w-4 h-4" /> Crucial Scientific Limitation: Attribution vs. Real-World Causality
-          </div>
-          <p className="leading-relaxed">
-            Feature importance and SHAP values describe <strong>mathematical model attribution</strong> in predicting the simulated deficit proxy (ETc - Peff). They do <strong>not</strong> imply direct agronomic causality in real fields where root-zone moisture holding capacity, soil compaction, and irrigation system efficiency modulate actual water uptake.
-          </p>
         </div>
 
         {/* Structured Takeaways / Conclusion */}

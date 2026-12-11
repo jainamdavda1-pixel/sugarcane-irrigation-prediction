@@ -9,7 +9,7 @@ import {
   Legend,
   CartesianGrid,
 } from 'recharts';
-import { Award, AlertTriangle, CheckCircle2 } from 'lucide-react';
+import { Award, CheckCircle2 } from 'lucide-react';
 import { BASELINE_METRICS } from '../../data/experimentsData';
 
 export const BaselineEvaluationSection: React.FC = () => {
@@ -257,17 +257,6 @@ export const BaselineEvaluationSection: React.FC = () => {
                 <strong>Random Forest (Bagging)</strong> is slightly more accurate on average typical days (lower MAE of 0.2156 mm/day) by averaging 200 independent trees. Conversely, <strong>XGBoost (Boosting)</strong> minimizes squared errors iteratively, achieving a superior RMSE of 0.2939 mm/day, making it slightly safer against sudden extreme over-irrigation recommendations.
               </p>
             </div>
-          </div>
-        </div>
-
-        {/* Essential Scientific Caveat */}
-        <div className="flex items-start gap-3 text-xs text-[#C64F45] bg-[#FDF2F0] p-4 rounded-2xl border border-[#F5C7C3]">
-          <AlertTriangle className="w-5 h-5 shrink-0 mt-0.5 text-[#C64F45]" />
-          <div className="space-y-1">
-            <strong className="block text-sm font-bold">Scientific Disclosure: Proxy Reproduction vs. Field Ground Truth</strong>
-            <p className="leading-relaxed">
-              The high R² (&gt;0.997) reflects how accurately the machine learning regressors approximate the <em>formula-derived simulated proxy target</em> (calculated via the Hargreaves ET0 equation multiplied by Kc = 1.20 minus effective rainfall Peff). It does <strong>not</strong> indicate validation against real-world in-ground soil moisture sensors or lysimeter trials, which are recommended for future field trials.
-            </p>
           </div>
         </div>
 

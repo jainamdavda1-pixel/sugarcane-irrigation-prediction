@@ -127,3 +127,121 @@ def test_geocoding_parsing():
         assert len(results) == 1
         assert results[0]["name"] == "Pune"
         assert results[0]["admin1"] == "Maharashtra"
+
+
+def test_weather_service_fallback_to_met_no_on_429():
+    service = WeatherService()
+    target_date = date.today()
+    target_str = target_date.isoformat()
+
+    met_payload = {
+        "properties": {
+            "timeseries": [
+                {
+                    "time": f"{target_str}T06:00:00Z",
+                    "data": {
+                        "instant": {
+                            "details": {
+                                "air_temperature": 24.0,
+                                "relative_humidity": 70.0,
+                                "wind_speed": 2.5,
+                                "cloud_area_fraction": 20.0,
+                            }
+                        },
+                        "next_1_hours": {"details": {"precipitation_amount": 0.4}},
+                    },
+                },
+                {
+                    "time": f"{target_str}T12:00:00Z",
+                    "data": {
+                        "instant": {
+                            "details": {
+                                "air_temperature": 32.0,
+                                "relative_humidity": 50.0,
+                                "wind_speed": 4.0,
+                                "cloud_area_fraction": 20.0,
+                            }
+                        },
+                        "next_1_hours": {"details": {"precipitation_amount": 0.0}},
+                    },
+                },
+            ]
+        }
+    }
+
+    mock_met_resp = MagicMock()
+    mock_met_resp.status_code = 200
+    mock_met_resp.json.return_value = met_payload
+
+    with patch.object(
+        service,
+        "_fetch_forecast_weather",
+        side_effect=RuntimeError("Open-Meteo returned HTTP 429"),
+    ), patch("httpx.Client.get", return_value=mock_met_resp):
+        res = service.get_daily_weather(18.52, 73.85, target_date)
+        assert res.source == "MET Norway (Fallback)"
+        assert res.temperature_mean_c == 28.0
+        assert res.temperature_max_c == 32.0
+        assert res.temperature_min_c == 24.0
+        assert res.relative_humidity_percent == 60.0
+        assert res.precipitation_mm_day == 0.4
+        assert res.wind_speed_m_s == 4.0
+        assert res.solar_radiation_kwh_m2_day > 0
+
+
+def test_weather_service_fallback_to_nasa_power_for_historical():
+    service = WeatherService()
+    target_date = date.today() - timedelta(days=10)
+    ymd = target_date.strftime("%Y%m%d")
+
+    nasa_payload = {
+        "properties": {
+            "parameter": {
+                "T2M": {ymd: 26.5},
+                "T2M_MAX": {ymd: 31.2},
+                "T2M_MIN": {ymd: 21.8},
+                "RH2M": {ymd: 68.0},
+                "PRECTOTCORR": {ymd: 1.2},
+                "WS2M": {ymd: 3.1},
+                "ALLSKY_SFC_SW_DWN": {ymd: 5.42},
+            }
+        }
+    }
+
+    mock_nasa_resp = MagicMock()
+    mock_nasa_resp.status_code = 200
+    mock_nasa_resp.json.return_value = nasa_payload
+
+    with patch.object(
+        service,
+        "_fetch_archive_weather",
+        side_effect=RuntimeError("Open-Meteo returned HTTP 429"),
+    ), patch("httpx.Client.get", return_value=mock_nasa_resp):
+        res = service.get_daily_weather(18.52, 73.85, target_date)
+        assert res.source == "NASA POWER (Fallback)"
+        assert res.temperature_mean_c == 26.5
+        assert res.solar_radiation_kwh_m2_day == 5.42
+
+
+def test_geocoding_fallback_to_nominatim():
+    service = WeatherService()
+    open_meteo_429 = MagicMock()
+    open_meteo_429.status_code = 429
+
+    nominatim_200 = MagicMock()
+    nominatim_200.status_code = 200
+    nominatim_200.json.return_value = [
+        {
+            "place_id": 999,
+            "name": "Kolhapur",
+            "lat": "16.7050",
+            "lon": "74.2433",
+            "address": {"country": "India", "state": "Maharashtra", "county": "Kolhapur"},
+        }
+    ]
+
+    with patch("httpx.Client.get", side_effect=[open_meteo_429, nominatim_200]):
+        results = service.search_locations("Kolhapur")
+        assert len(results) == 1
+        assert results[0]["name"] == "Kolhapur"
+        assert results[0]["admin1"] == "Maharashtra"

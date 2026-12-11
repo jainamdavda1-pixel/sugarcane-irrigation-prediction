@@ -8,7 +8,7 @@ import {
   ResponsiveContainer,
   CartesianGrid,
 } from 'recharts';
-import { Sparkles, AlertTriangle } from 'lucide-react';
+import { Sparkles } from 'lucide-react';
 
 const FEATURE_IMPORTANCES = [
   { feature: 'solar_radiation_kwh_m2_day', importance: 41.8, label: 'Solar Radiation (kWh/m²/day)', group: 'Solar' },
@@ -71,15 +71,6 @@ export const FeatureImportanceChart: React.FC = () => {
               <Bar dataKey="importance" fill="#245C3A" radius={[0, 6, 6, 0]} />
             </BarChart>
           </ResponsiveContainer>
-        </div>
-      </div>
-
-      {/* Distinction Between Importance & Causation */}
-      <div className="p-4 rounded-2xl bg-[#FFF9E6] border border-[#F0D58C] text-xs text-[#5C450B] flex items-start gap-2.5 leading-relaxed">
-        <AlertTriangle className="w-4 h-4 text-[#D99A2B] shrink-0 mt-0.5" />
-        <div>
-          <strong className="text-[#8C6200] block mb-0.5">Feature Importance vs Physical Causation:</strong>
-          Feature importance measures how often a variable was chosen to split nodes and how much it reduced impurity during tree building. It demonstrates statistical reliance, <strong>not direct biological causation</strong>. Solar radiation and temperature dominate because Hargreaves–Samani ET0 physics is fundamentally driven by radiative and thermal fluxes.
         </div>
       </div>
     </div>

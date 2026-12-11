@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, Calculator, AlertTriangle } from 'lucide-react';
+import { ArrowRight, Calculator } from 'lucide-react';
 
 export const TargetConstructionFlow: React.FC = () => {
   return (
@@ -96,14 +96,6 @@ export const TargetConstructionFlow: React.FC = () => {
               The supervision target was calculated using Hargreaves–Samani ET0 physics rather than measured directly via soil lysimeters, soil moisture sensors, or farm flow meters.
             </p>
           </div>
-        </div>
-
-        {/* Scientific Limitation Alert */}
-        <div className="p-3.5 rounded-2xl bg-[#FFF9E6] border border-[#F0D58C] text-xs text-[#5C450B] flex items-start gap-2.5 leading-relaxed">
-          <AlertTriangle className="w-4 h-4 text-[#D99A2B] shrink-0 mt-0.5" />
-          <span>
-            <strong>Key Academic Consideration:</strong> Because the models are trained to learn this empirical physical formula from tabular inputs, the high statistical goodness-of-fit (R² &gt; 0.997) demonstrates the models' capability to approximate the mathematical target function, not field-tested agronomic ground truth.
-          </span>
         </div>
       </div>
     </div>

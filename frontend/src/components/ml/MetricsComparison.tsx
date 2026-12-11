@@ -1,6 +1,5 @@
 import React from 'react';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Legend, CartesianGrid } from 'recharts';
-import { AlertTriangle } from 'lucide-react';
 
 const METRIC_DATA = [
   { metric: 'MAE (mm/day)', randomForest: 0.215553, xgboost: 0.224959, description: 'Mean Absolute Error (Lower is better)' },
@@ -130,15 +129,6 @@ export const MetricsComparison: React.FC = () => {
           <p className="text-[#536B5C] leading-relaxed">
             Measures the proportion of variance in the formula target explained by the inputs relative to a horizontal mean baseline. Both exceed 0.997 on the test dataset.
           </p>
-        </div>
-      </div>
-
-      {/* Critical Scientific Disclaimer on R² & Accuracy */}
-      <div className="p-4 rounded-2xl bg-[#FFF9E6] border border-[#F0D58C] text-xs text-[#5C450B] flex items-start gap-2.5 leading-relaxed">
-        <AlertTriangle className="w-4 h-4 text-[#D99A2B] shrink-0 mt-0.5" />
-        <div>
-          <strong className="text-[#8C6200] block mb-0.5">Scientific Evaluation Transparency:</strong>
-          These results measure how accurately the algorithms approximate the simulated formula target on the selected test dataset. <strong>They do not establish real-world irrigation accuracy.</strong> R² is a measure of variance explanation, not an accuracy percentage, and must not be described as "99.7% accurate" in real-world agricultural conditions.
         </div>
       </div>
     </div>

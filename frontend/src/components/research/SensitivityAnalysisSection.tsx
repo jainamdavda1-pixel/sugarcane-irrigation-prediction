@@ -9,7 +9,7 @@ import {
   Legend,
   CartesianGrid,
 } from 'recharts';
-import { Sliders, ImageIcon, Info } from 'lucide-react';
+import { Sliders, ImageIcon } from 'lucide-react';
 import { SENSITIVITY_SAMPLES } from '../../data/experimentsData';
 
 const FEATURE_OPTIONS = [
@@ -188,16 +188,6 @@ export const SensitivityAnalysisSection: React.FC = () => {
               <strong>Random Forest</strong> generates stepped piecewise-constant interpolations due to binary tree threshold partitioning. <strong>XGBoost</strong> exhibits smoother gradient transitions with gentle curvilinear slopes across continuous boundaries.
             </p>
           </div>
-        </div>
-
-        {/* Scientific Disclosure Box */}
-        <div className="p-4 rounded-2xl bg-[#F8F7EF] border border-[#D8E4D0] space-y-1 text-[#536B5C]">
-          <div className="flex items-center gap-2 font-bold text-xs text-[#26352B]">
-            <Info className="w-4 h-4 text-[#3E7C45]" /> Scientific Interpretation of 1D Partial Profiles
-          </div>
-          <p className="leading-relaxed text-[11px]">
-            1D sensitivity curves represent <em>ceteris paribus</em> responses: sweeping a single variable while freezing all other 10 features at dataset medians. In real agro-meteorology, variables co-vary (e.g. peak heat is accompanied by low humidity and high radiation). These curves validate algorithmic stability and absence of spurious gradient reversals.
-          </p>
         </div>
 
         {/* Structured Takeaways / Conclusion */}

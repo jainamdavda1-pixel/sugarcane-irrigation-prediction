@@ -9,7 +9,7 @@ import {
   Legend,
   CartesianGrid,
 } from 'recharts';
-import { CloudRain, AlertTriangle, ImageIcon, Thermometer, Droplet } from 'lucide-react';
+import { CloudRain, ImageIcon, Thermometer, Droplet } from 'lucide-react';
 import { WEATHER_CLUSTER_DATA } from '../../data/experimentsData';
 
 export const WeatherClustersSection: React.FC = () => {
@@ -173,16 +173,6 @@ export const WeatherClustersSection: React.FC = () => {
               Warm, humid, and moderately sunny conditions (~27.5°C, 74% RH, occasional drizzle). Water demand is moderate (~3.5–5 mm/day), and models generalize smoothly with minimal residual bias.
             </p>
           </div>
-        </div>
-
-        {/* Academic Disclaimer Box */}
-        <div className="p-4 rounded-2xl bg-[#FDF9F3] border border-[#F0E6D8] space-y-1 text-[#8B6848]">
-          <div className="flex items-center gap-2 font-bold text-xs text-[#E39D36]">
-            <AlertTriangle className="w-4 h-4" /> Academic Disclaimer on Unsupervised Clustering
-          </div>
-          <p className="leading-relaxed text-[11px]">
-            These four clusters were extracted via unsupervised K-Means on daily continuous weather features (k = 4). They serve to inspect model robustness across distinct atmospheric distributions; they do <strong>not</strong> correspond to biological sugarcane phenological growth stages (e.g. germination, tillering, grand growth, maturation).
-          </p>
         </div>
 
         {/* Structured Takeaways / Conclusion */}
