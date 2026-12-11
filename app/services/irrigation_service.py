@@ -28,23 +28,33 @@ class IrrigationService:
     def __init__(self):
         self.rf_model = None
         self.xgb_model = None
+        self.model_errors: Dict[str, str] = {}
         self._load_models()
 
     def _load_models(self):
-        try:
-            if RF_MODEL_PATH.exists():
+        self.model_errors = {}
+
+        if RF_MODEL_PATH.exists():
+            try:
                 self.rf_model = joblib.load(RF_MODEL_PATH)
                 logger.info("Loaded Random Forest model from %s", RF_MODEL_PATH)
-            else:
-                logger.error("Random Forest model not found at %s", RF_MODEL_PATH)
+            except Exception as exc:
+                self.model_errors["random_forest"] = str(exc)
+                logger.error("Error loading Random Forest model: %s", exc)
+        else:
+            self.model_errors["random_forest"] = f"Not found at {RF_MODEL_PATH}"
+            logger.error("Random Forest model not found at %s", RF_MODEL_PATH)
 
-            if XGB_MODEL_PATH.exists():
+        if XGB_MODEL_PATH.exists():
+            try:
                 self.xgb_model = joblib.load(XGB_MODEL_PATH)
                 logger.info("Loaded XGBoost model from %s", XGB_MODEL_PATH)
-            else:
-                logger.error("XGBoost model not found at %s", XGB_MODEL_PATH)
-        except Exception as exc:
-            logger.error("Error loading machine learning models: %s", exc)
+            except Exception as exc:
+                self.model_errors["xgboost"] = str(exc)
+                logger.error("Error loading XGBoost model: %s", exc)
+        else:
+            self.model_errors["xgboost"] = f"Not found at {XGB_MODEL_PATH}"
+            logger.error("XGBoost model not found at %s", XGB_MODEL_PATH)
 
     @staticmethod
     def calculate_day_of_year_features(target_date: date) -> Tuple[float, float]:

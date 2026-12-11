@@ -110,3 +110,4 @@ class HealthResponse(BaseModel):
     random_forest_loaded: bool
     xgboost_loaded: bool
     models_path: str
+    model_errors: Optional[Dict[str, str]] = None

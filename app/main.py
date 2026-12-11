@@ -97,6 +97,7 @@ def health():
         random_forest_loaded=irrigation_service.rf_model is not None,
         xgboost_loaded=irrigation_service.xgb_model is not None,
         models_path=str(MODELS_DIR),
+        model_errors=irrigation_service.model_errors or None,
     )
 
 
